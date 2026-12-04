@@ -68,10 +68,11 @@ if ($group) {
     }
 } else {
     if ($course->groupmode != VISIBLEGROUPS && !has_capability('moodle/site:accessallgroups', $context)) {
-        $group = groups_get_all_groups($course->id, $USER->id);
-        if ($group) {
-            $group = array_keys($group);
+        $mygroups = groups_get_all_groups($course->id, $USER->id);
+        if ($course->groupmode == SEPARATEGROUPS && !$mygroups) {
+            throw new moodle_exception('nousers', 'gradeexport_checklist');
         }
+        $group = $mygroups ? array_keys($mygroups) : 0;
     }
 }
 
