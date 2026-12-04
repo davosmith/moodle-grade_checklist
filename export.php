@@ -363,7 +363,8 @@ foreach ($users as $user) {
                     if ($check->usertimestamp > 0) {
                         $checked++;
                     }
-                } else { // Teacher / both => use teacher mark for percentage.
+                } else {
+                    // Teacher / both => use teacher mark for percentage.
                     if ($check->teachermark == CHECKLIST_TEACHERMARK_YES) {
                         $checked++;
                     }
