@@ -55,7 +55,7 @@ if (!$viewall) {
     $sql = "SELECT ud.data AS district FROM {user_info_data} ud, {user_info_field} uf ";
     $sql .= "WHERE ud.fieldid = uf.id AND uf.shortname = 'district' AND ud.userid = ?";
     $mydistrict = $DB->get_record_sql($sql, [$USER->id]);
-    if ($district != $mydistrict->district) {
+    if ($mydistrict === false || (string)$district !== (string)$mydistrict->district) {
         throw new moodle_exception('wrongdistrict', 'gradeexport_checklist');
     }
 }
